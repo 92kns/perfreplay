@@ -1,0 +1,10 @@
+/target
+/work
+*.wprgo
+*.mp
+*.zip
+*.pem
+*.key
+__pycache__/
+/STATUS.md
+/docs/ci-experiment.md
