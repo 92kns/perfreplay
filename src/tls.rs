@@ -78,7 +78,7 @@ impl Resolver {
         let key = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(self.leaf_key.serialize_der()));
         let certified = Arc::new(CertifiedKey::new(
             vec![CertificateDer::from(cert.der().to_vec())],
-            crypto::aws_lc_rs::sign::any_supported_type(&key)?,
+            crypto::ring::sign::any_supported_type(&key)?,
         ));
         self.cache
             .lock()
@@ -117,7 +117,7 @@ impl Configs {
             resolver.mint(host)?;
         }
         let build = |alpn: &[&[u8]]| -> Result<Arc<ServerConfig>> {
-            let provider = Arc::new(crypto::aws_lc_rs::default_provider());
+            let provider = Arc::new(crypto::ring::default_provider());
             let mut c = ServerConfig::builder_with_provider(provider)
                 .with_safe_default_protocol_versions()?
                 .with_no_client_auth()
